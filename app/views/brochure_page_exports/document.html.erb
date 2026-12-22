@@ -1,0 +1,81 @@
+
+<%= stylesheet_link_tag "pdf", media: "all" %>
+
+<% invitation = @brochure.invitation? %>
+
+<style>
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white;
+  }
+
+  .export-document {
+    margin: 0;
+    padding: 0;
+    width: <%= invitation ? '395px' : '297mm' %>;
+  }
+
+  .export-page {
+    margin: 0 !important;
+    padding: 0 !important;
+    position: relative;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .export-page:last-child {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  <% if invitation %>
+    @page {
+      size: 395px 844px;
+      margin: 0;
+    }
+
+    .export-page {
+      width: 395px;
+      height: 844px;
+      overflow: hidden;
+    }
+  <% else %>
+    @page {
+      size: 297mm 207.5mm;
+      margin: 0;
+    }
+
+    .export-page {
+      width: 297mm;
+      height: 207.5mm;
+      overflow: hidden;
+    }
+  <% end %>
+
+  .export-page .page-container {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .export-page .pdf-page {
+    margin: 0 !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+</style>
+
+<div class="export-document">
+  <% pages.each do |page| %>
+    <%= render(
+      'brochure_page_exports/page',
+      page: page
+    ) %>
+  <% end %>
+</div>

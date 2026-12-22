@@ -42,6 +42,19 @@ Rails.application.routes.draw do
       post :import_guests
       get :export_guests
     end
+
+    resources :pages, controller: 'brochure_page_exports', only: [] do
+      member do
+        get :image
+        get :jpeg
+        get :pdf
+      end
+
+      collection do
+        post :selected_pdf
+      end
+    end
+
     resources :invitation_guests, only: [:create, :destroy] do
       patch :mark_sent, on: :member
     end

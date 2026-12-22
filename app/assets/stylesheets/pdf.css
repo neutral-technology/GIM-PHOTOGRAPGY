@@ -113,7 +113,7 @@
 
   color: rgba(118, 36, 36, 0.437);
   transform: rotate(-35deg);
-  z-index: 99999;
+  z-index: 30;
   pointer-events: none;
   
 }
