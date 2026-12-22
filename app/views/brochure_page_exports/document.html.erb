@@ -69,6 +69,15 @@
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
+
+  <% if @single_page_export && @brochure.brochure? %>
+    /* Remove additional recto/verso spacing for single-page exports */
+    .export-page .page-container.recto .pdf-page,
+    .export-page .page-container.verso .pdf-page {
+      padding-left: 15mm !important;
+      padding-right: 15mm !important;
+    }
+  <% end %>
 </style>
 
 <div class="export-document">

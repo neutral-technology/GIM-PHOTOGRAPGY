@@ -70,7 +70,7 @@ class BrochurePageExportsController < ApplicationController
   end
 
   def export_single_page(format)
-    html = render_export_document([@page])
+    html = render_export_document([@page], single_page: true)
 
     grover = Grover.new(
       html,
@@ -98,9 +98,10 @@ class BrochurePageExportsController < ApplicationController
       disposition: 'attachment'
   end
 
-  def render_export_document(pages)
+  def render_export_document(pages, single_page: false)
     @pdf_export = true
     @editing = false
+    @single_page_export = single_page
 
     render_to_string(
       template: 'brochure_page_exports/document',
