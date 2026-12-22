@@ -15,12 +15,14 @@
   margin: 0 auto !important;
 
   position: relative; 
+  isolation: isolate;
   page-break-after: always;
   padding: 15mm;
   break-after: page;
   box-sizing: border-box;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact !important;
+
 }
 
 /* MOBILE INVITATION */
@@ -98,6 +100,11 @@
   border-bottom-color: var(--primary);
 }
 
+.pdf-page.watermarked {
+  position: relative;
+  isolation: isolate;
+}
+
 .pdf-page.watermarked::after {
   content: "PREVIEW • NOT PAID YET";
 
@@ -113,7 +120,7 @@
 
   color: rgba(118, 36, 36, 0.437);
   transform: rotate(-35deg);
-  z-index: 99999;
+  z-index: 2;
   pointer-events: none;
   
 }

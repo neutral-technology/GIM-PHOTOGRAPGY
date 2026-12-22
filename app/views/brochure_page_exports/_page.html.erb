@@ -1,0 +1,59 @@
+
+<%
+  brochure_pages = @brochure.pages.to_a
+  page_index = brochure_pages.index(page) || 0
+
+  # Preserve the custom cover layout.
+  layout = if page_index.zero? && @brochure.brochure?
+    @brochure.active_cover_layout
+  else
+    page.layout
+  end
+
+  # Preserve your original recto/verso rules.
+  side = if @brochure.invitation?
+    'mobile'
+  elsif page_index.zero? || page_index.odd?
+    'recto'
+  else
+    'verso'
+  end
+
+  brochure_theme = @brochure.theme
+%>
+
+<div class="export-page">
+  <% if @brochure.invitation? %>
+
+    <div class="page-container mobile-invitation">
+      <%= render(
+        "/brochures/editor/layouts/#{layout}",
+        page: page,
+        theme: brochure_theme,
+        side: side,
+        guest: nil,
+        pdf_export: true
+      ) %>
+    </div>
+
+  <% else %>
+
+    <div
+      class="page-container <%= side %>"
+      style="
+        width: 297mm;
+        height: 207.5mm;
+        flex-shrink: 0;
+        position: relative;
+      "
+    >
+      <%= render(
+        "/brochures/editor/layouts/#{layout}",
+        page: page,
+        theme: brochure_theme,
+        side: side
+      ) %>
+    </div>
+
+  <% end %>
+</div>
