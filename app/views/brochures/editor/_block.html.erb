@@ -84,20 +84,30 @@
             
             <% if @pdf_export %>
               <% begin %>
-              
-                <% image_binary = block.image.download %>
+                <% pdf_variant = block.image.variant(
+                  resize_to_limit: [2400, 2400],
+                  format: :jpeg,
+                  saver: { quality: 82 }
+                ) %>
+
+                <% image_binary = pdf_variant.processed.download %>
                 <% base64_image = Base64.strict_encode64(image_binary) %>
-                <img 
-                  src="data:<%= block.image.content_type %>;base64,<%= base64_image %>"
+
+                <img
+                  src="data:image/jpeg;base64,<%= base64_image %>"
                   class="animate-scale-in w-full h-full object-cover">
-              
-              <% rescue %>
+
+              <% rescue => e %>
+                <% Rails.logger.error(
+                  "PDF image optimization failed for attachment #{block.image.id}: #{e.class} - #{e.message}"
+                ) %>
+
                 <%= image_tag block.image,
-                  class:"w-full h-full object-cover" %>
+                  class: "animate-scale-in w-full h-full object-cover" %>
               <% end %>
             <% else %>
               <%= image_tag block.image,
-                  class:"animate-scale-in w-full h-full object-cover" %>
+                class: "animate-scale-in w-full h-full object-cover" %>
             <% end %>
             
             <% if @editing %>

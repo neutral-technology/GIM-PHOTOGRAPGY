@@ -27,15 +27,24 @@ class BrochuresController < ApplicationController
             pdf_export: true
           }
         )
+        File.write(
+          Rails.root.join("tmp", "brochure-#{@brochure.id}-pdf.html"),
+          html
+        )
 
         grover = Grover.new(
           html,
           display_url: request.base_url,
-          wait_until: 'domcontentloaded',
-          timeout: 60_000,
-          launch_args: ['--no-sandbox', '--disable-setuid-sandbox',
-                        '--disable-gpu', '--disable-dev-shm-usage',
-                        '--font-render-hinting=none', '--single-process']
+          wait_until: 'load',
+          timeout: 120_000,
+          print_background: true,
+          launch_args: [
+            '--no-sandbox',
+            '--disable-setuid-sandbox',
+            '--disable-gpu',
+            '--disable-dev-shm-usage',
+            '--font-render-hinting=none'
+          ]
         )
         send_data grover.to_pdf,
                   filename: "#{@brochure.title.parameterize}.pdf",
